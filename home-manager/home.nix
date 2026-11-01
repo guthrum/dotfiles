@@ -248,6 +248,8 @@
     interactiveShellInit = ''
       ${config.customizations.fish.interactiveShellInit}
 
+      set -gx GPG_TTY (tty)
+
       if not string match -q "*nix-profile*" $PATH
         if test -e /etc/profile.d/nix-daemon.fish
           source /etc/profile.d/nix-daemon.fish
