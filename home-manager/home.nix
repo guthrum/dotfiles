@@ -348,6 +348,8 @@
       gitsigns-nvim
       plenary-nvim
       telescope-nvim
+      fzf-lua
+      nvim-web-devicons
     ];
     initLua = ''
       require('plugins')
@@ -379,6 +381,13 @@
 
       -- git
       require('gitsigns').setup()
+
+      -- fzf-lua
+      require('fzf-lua').setup({})
+      -- Insert relative file or folder path at cursor
+      vim.keymap.set({ "n", "v", "i" }, "<C-x><C-f>", function()
+        require("fzf-lua").complete_path()
+      end, { silent = true, desc = "Fuzzy complete path" })
     '';
   };
   };
