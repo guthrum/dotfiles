@@ -202,6 +202,18 @@
         vim.lsp.enable(lsp)
       end
     '';
+
+    "${config.programs.pi-coding-agent.configDir}/mcp.json".text = builtins.toJSON {
+      "$schema" = "https://pi.dev/schemas/mcp.schema.json";
+      mcpServers = {
+        playwright = {
+          command = "playwright-mcp";
+          args = [ "--headless" ];
+          description = "Browser automation via Playwright";
+          exposure = "deferred";
+        };
+      };
+    };
   };
 
   # Home Manager can also manage your environment variables through
@@ -323,13 +335,17 @@
       # Supply runtime dependencies required for npm/npx-based extensions
       extraPackages = with pkgs; [
         nodejs
+        playwright-mcp
       ];
 
       # Settings declared here are serialized to ~/.pi/agent/settings.json
       settings = {
         extensions = [
           "builtin:mcp"
+        ];
+        packages = [
           "npm:pi-subagents"
+          "npm:@juicesharp/rpiv-ask-user-question"
         ];
       };
     };
